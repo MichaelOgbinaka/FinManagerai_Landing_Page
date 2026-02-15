@@ -1,0 +1,85 @@
+import React from 'react';
+import { Reveal } from './Reveal';
+import { ProductProps } from '../types';
+import { ArrowRight, PieChart, BarChart2 } from 'lucide-react';
+
+// Extended props for the specific links
+interface ExtendedProductProps extends ProductProps {
+    link: string;
+}
+
+const ProductCard: React.FC<ExtendedProductProps> = ({ title, headline, solution, cta, pricing, isSecondary, link }) => (
+  <div className={`rounded-[2.5rem] p-10 md:p-14 border transition-all duration-300 h-full flex flex-col hover:shadow-2xl hover:-translate-y-2 backdrop-blur-sm bg-white/90 ${
+    isSecondary 
+    ? 'border-brand-accent/30 shadow-xl shadow-brand-accent/5' 
+    : 'border-gray-200 shadow-xl shadow-gray-200/50'
+  }`}>
+    <div className="flex items-center gap-4 mb-8">
+        <div className={`p-3 rounded-2xl ${isSecondary ? 'bg-brand-blue-50 text-brand-accent shadow-sm' : 'bg-brand-blue-50 text-brand-black'}`}>
+            {isSecondary ? <BarChart2 size={32} /> : <PieChart size={32} />}
+        </div>
+        <h3 className="text-4xl font-black text-brand-black">{title}</h3>
+    </div>
+    
+    <h4 className="text-2xl md:text-3xl font-bold mb-8 text-brand-dark">{headline}</h4>
+    
+    <div className="space-y-8 flex-grow">
+        <p className="text-lg font-medium leading-relaxed text-brand-grey">{solution}</p>
+    </div>
+
+    <div className={`mt-10 pt-10 border-t ${isSecondary ? 'border-brand-accent/20' : 'border-gray-100'}`}>
+        
+        {pricing && (
+            <p className="text-sm font-medium text-center mb-6 text-brand-grey/80">{pricing}</p>
+        )}
+
+        <a href={link} target="_blank" rel="noopener noreferrer" className="w-full py-4 rounded-full font-bold text-lg transition-all flex items-center justify-center gap-3 bg-brand-accent text-white hover:bg-brand-accentDark shadow-xl shadow-brand-accent/20">
+            {cta} <ArrowRight size={20} />
+        </a>
+    </div>
+  </div>
+);
+
+export const Products: React.FC = () => {
+  return (
+    <section id="products" className="py-20 px-6 relative z-10 bg-white/40">
+      <div className="max-w-7xl mx-auto">
+        <Reveal>
+            <div className="text-center mb-16">
+                <h2 className="text-5xl md:text-7xl font-black text-brand-black mb-8">Our Products</h2>
+                <p className="text-brand-grey text-xl md:text-2xl font-medium max-w-3xl mx-auto">Two powerful solutions designed for where you are in your financial journey.</p>
+            </div>
+        </Reveal>
+
+        <div className="grid lg:grid-cols-2 gap-12">
+            <Reveal delay={0.2}>
+                <ProductCard 
+                    title="MindVest"
+                    headline="Your Entire Financial Life. One Place."
+                    problem=""
+                    solution="Investments, budgeting, and planning, consolidated into one AI-guided dashboard that tells you where you stand and what to do next."
+                    target="Everyday investors"
+                    cta="Try MindVest App"
+                    isSecondary={false}
+                    link="https://www.mind-vest.io/"
+                />
+            </Reveal>
+
+            <Reveal delay={0.4}>
+                <ProductCard 
+                    title="MindVest Atlas"
+                    headline="Institutional-Grade Intelligence. In Your Discord."
+                    problem=""
+                    solution="Real-time options and stock exposure, institutional activity tracking, and automated strategy breakdowns, delivered where your trading community already lives."
+                    target="Active traders & communities"
+                    pricing="Starting at $29.99/month | Enterprise plans available"
+                    cta="Try Atlas on Discord"
+                    isSecondary={true}
+                    link="https://discord.gg/42gCHUfJBG"
+                />
+            </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+};
